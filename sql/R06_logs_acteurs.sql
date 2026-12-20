@@ -1,0 +1,2 @@
+-- R06_logs_acteurs
+SELECT l.id_user,COALESCE(e.code_employe,'ACTEUR_NON_REFERENCE') acteur,COUNT(*) nombre FROM log_source l LEFT JOIN dim_employe e ON l.id_user=e.id_employe GROUP BY l.id_user,e.code_employe ORDER BY nombre DESC;

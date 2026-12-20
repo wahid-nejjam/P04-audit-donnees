@@ -1,0 +1,2 @@
+-- R12_reconciliation
+SELECT SUM(CASE WHEN date_chargement=date_achat THEN prix_centimes ELSE 0 END)/100.0 ca_initial,SUM(CASE WHEN date_chargement>date_achat THEN prix_centimes ELSE 0 END)/100.0 ca_tardif,SUM(prix_centimes)/100.0 ca_total FROM fait_vente JOIN dim_produit USING(ean);

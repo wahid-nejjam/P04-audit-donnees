@@ -1,0 +1,37 @@
+﻿feuille,champ_source,type_lu,lignes,nulls,distincts,definition,table_cible,sensibilite,traitement,champ_cible,type_SQL,role_et_regle
+Vente Détail,ID_BDD,object,41377,0,41377,Identifiant unique de la ligne de vente,fait_vente,Métier,Normalisé ou conservé avec traçabilité,vente_id,TEXT,PK
+Vente Détail,CUSTOMER_ID,object,41377,0,2297,Référence client côté vente,fait_vente,Personnel ou sensible,Normalisé ou conservé avec traçabilité,client_id,TEXT,FK dim_client
+Vente Détail,id_employe,object,41377,0,56,Identifiant employé,fait_vente,Personnel ou sensible,Normalisé ou conservé avec traçabilité,id_employe,TEXT,FK dim_employe
+Vente Détail,EAN,int64,41377,0,16146,"Code produit à conserver comme texte, longueur source variable",fait_vente,Métier,Normalisé ou conservé avec traçabilité,ean,TEXT,FK dim_produit
+Vente Détail,Date achat,int64,41377,0,1,"Date métier de vente, série Excel",fait_vente,Métier,Normalisé ou conservé avec traçabilité,date_achat,TEXT ISO,FK dim_date
+Vente Détail,ID ticket,object,41377,0,1808,"Identifiant de ticket, non unique par ligne",fait_vente,Métier,Normalisé ou conservé avec traçabilité,ticket_id,TEXT,Attribut non unique
+Produits,EAN,int64,18040,0,18040,"Code produit à conserver comme texte, longueur source variable",dim_produit,Métier,Normalisé ou conservé avec traçabilité,ean,TEXT,PK
+Produits,categorie,object,18040,0,15,Catégorie produit,dim_produit,Métier,Normalisé ou conservé avec traçabilité,categorie,TEXT,Attribut
+Produits,Rayon,object,18040,0,128,Rayon produit,dim_produit,Métier,Normalisé ou conservé avec traçabilité,rayon,TEXT,Attribut
+Produits,Libelle_produit,object,18040,0,17972,Libellé produit,dim_produit,Métier,Normalisé ou conservé avec traçabilité,libelle,TEXT,Attribut
+Produits,prix,float64,18040,0,1789,"Prix catalogue observé dans l’extraction, pas un prix de vente historisé",dim_produit,Métier,Normalisé ou conservé avec traçabilité,prix_centimes,INTEGER,CHECK >= 0
+Clients,CUSTUMER_ID,object,2297,0,2297,"Identifiant client, faute source conservée dans la traçabilité",dim_client,Personnel ou sensible,Normalisé ou conservé avec traçabilité,client_id,TEXT,PK
+Clients,date_inscription,datetime64[ns],2297,0,1256,Date inscription client,dim_client,Métier,Normalisé ou conservé avec traçabilité,date_inscription,TEXT ISO,NOT NULL
+Calendrier,date,int64,1999,0,1999,Série Excel pour la date,dim_date,Métier,Normalisé ou conservé avec traçabilité,date_iso,TEXT ISO,PK
+Calendrier,annee,int64,1999,0,6,Attribut descriptif source,dim_date,Métier,Normalisé ou conservé avec traçabilité,annee,INTEGER,Attribut
+Calendrier,mois,int64,1999,0,12,Attribut descriptif source,dim_date,Métier,Normalisé ou conservé avec traçabilité,mois,INTEGER,Attribut
+Calendrier,Jour,datetime64[ns],1999,0,31,"Représentation Excel ambiguë du jour, recalculer depuis date",dim_date,Métier,Normalisé ou conservé avec traçabilité,jour,INTEGER,Recalcul depuis date_iso
+Calendrier,mois_nom,object,1999,0,12,Attribut descriptif source,dim_date,Métier,Normalisé ou conservé avec traçabilité,Non importé,Sans objet,Minimisation ou redondance
+Calendrier,annee_mois,int64,1999,0,66,"Date du premier jour du mois, série Excel",dim_date,Métier,Normalisé ou conservé avec traçabilité,Non importé,Sans objet,Minimisation ou redondance
+Calendrier,jour_semaine,int64,1999,0,7,"Convention source incohérente avec date, recalcul ISO lundi=1",dim_date,Métier,Normalisé ou conservé avec traçabilité,jour_semaine,INTEGER,ISO lundi = 1
+Calendrier,trimestre,object,1999,0,4,Attribut descriptif source,dim_date,Métier,Normalisé ou conservé avec traçabilité,trimestre,TEXT,Attribut
+Employé,id_employe,object,56,0,56,Identifiant employé,dim_employe,Personnel ou sensible,Normalisé ou conservé avec traçabilité,id_employe,TEXT,PK
+Employé,employe,object,56,0,56,Attribut descriptif source,dim_employe,Personnel ou sensible,Exclu du POC,Non importé,Sans objet,Minimisation ou redondance
+Employé,prenom,object,56,0,51,Attribut descriptif source,dim_employe,Personnel ou sensible,Exclu du POC,Non importé,Sans objet,Minimisation ou redondance
+Employé,nom,object,56,0,53,Attribut descriptif source,dim_employe,Personnel ou sensible,Exclu du POC,Non importé,Sans objet,Minimisation ou redondance
+Employé,date_debut,int64,56,0,54,Date de début employé,dim_employe,Métier,Normalisé ou conservé avec traçabilité,date_debut,TEXT ISO,NOT NULL
+Employé,hash_mdp,object,56,0,56,"Empreinte d’authentification, exclue du POC et des résultats",dim_employe,Personnel ou sensible,Exclu du POC,Non importé,Sans objet,Minimisation ou redondance
+Employé,mail,object,56,0,56,"Adresse nominative, exclue du POC",dim_employe,Personnel ou sensible,Exclu du POC,Non importé,Sans objet,Minimisation ou redondance
+Logs,id_user,object,207489,0,19,"Acteur du log, peut être un compte technique",log_source,Personnel ou sensible,Normalisé ou conservé avec traçabilité,id_user,TEXT,Pas de FK volontaire
+Logs,date,int64,207489,0,2,Série Excel pour la date,log_source,Métier,Normalisé ou conservé avec traçabilité,date_log,TEXT ISO,Date sans heure
+Logs,action,object,207489,0,3,"INSERT, UPDATE ou DELETE",log_source,Métier,Normalisé ou conservé avec traçabilité,action,TEXT,Attribut
+Logs,table_insert,object,207489,0,4,Table ciblée,log_source,Métier,Normalisé ou conservé avec traçabilité,table_cible,TEXT,Attribut
+Logs,id_ligne,object,207489,0,41981,Clé de l’objet ciblé,log_source,Métier,Normalisé ou conservé avec traçabilité,id_ligne,TEXT,Clé objet source
+Logs,champs,object,207489,2,8,"Champ concerné, absent pour DELETE",log_source,Métier,Normalisé ou conservé avec traçabilité,champ,TEXT,Nullable DELETE
+Logs,detail,object,207489,2,20683,"Valeur enregistrée, sémantique avant/après non documentée",log_source,Personnel ou sensible,Normalisé ou conservé avec traçabilité,detail_brut,TEXT,"Brut, hash masqué"
+Logs,Unnamed: 7,float64,207489,7499,1,"Colonne sans entête, 199990 zéros et 7499 absences, aucune sémantique attestée",log_source,Métier,Normalisé ou conservé avec traçabilité,extra_sans_entete,REAL,Sémantique inconnue

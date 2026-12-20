@@ -1,0 +1,2 @@
+-- R03_CA_employes
+WITH ca AS (SELECT e.code_employe,COUNT(*) lignes,SUM(p.prix_centimes) centimes FROM fait_vente v JOIN dim_produit p USING(ean) JOIN dim_employe e USING(id_employe) GROUP BY e.code_employe) SELECT code_employe,lignes,centimes/100.0 ca_euros,100.0*centimes/SUM(centimes) OVER() part_pct FROM ca ORDER BY centimes DESC,code_employe;

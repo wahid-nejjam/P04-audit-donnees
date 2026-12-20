@@ -1,0 +1,2 @@
+-- R09_prix_changes
+SELECT l.id_ligne ean,l.detail_brut,p.prix_centimes/100.0 prix_extraction FROM log_source l LEFT JOIN dim_produit p ON l.id_ligne=p.ean WHERE l.table_cible='Produits' AND l.champ='prix';

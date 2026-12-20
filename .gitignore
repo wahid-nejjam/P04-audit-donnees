@@ -1,0 +1,36 @@
+# Fichiers personnels, secrets et environnement local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials.json
+secrets/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Données et résultats non destinés à GitHub
+data/
+upload/
+*.csv
+*.xlsx
+*.xls
+*.sqlite
+*.sqlite3
+*.db
+*.jsonl
+*.parquet
+*.zip
+*.log
+resultats/
+sorties_partie2/
+sorties_partie3/
+figures/
+!docs/dictionnaire-technique.csv
